@@ -68,6 +68,21 @@
         }
         .slot-languages { display: flex; gap: 8px; }
         .slot-header .section-title { margin: 0; }
+        .slot-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 12px;
+        }
+        .slot-duration {
+            padding: 3px 9px;
+            border: 1px solid var(--line2);
+            color: var(--ink60);
+            font-size: 12px;
+            line-height: 1.4;
+            white-space: nowrap;
+        }
+        .slot-duration:empty { display: none; }
         .lang-btn{
             font-size:13px;letter-spacing:0.15em;color:var(--ink35);
             border:1px solid var(--line2);padding:5px 14px;
@@ -583,7 +598,10 @@
     <div class="section-head slot-header">
         <div>
             <div class="section-eyebrow">Availability</div>
-            <h1 class="section-title sec-title" id="slot"></h1>
+            <div class="slot-title-row">
+                <h1 class="section-title sec-title" id="slot"></h1>
+                <span class="slot-duration" id="slotDuration"></span>
+            </div>
         </div>
         <div class="slot-languages" role="group" aria-label="Language">
             <button type="button" class="lang-btn active" id="langKo" onclick="setLang('ko')">한국어</button>
@@ -739,7 +757,7 @@
     /* ════════ UI strings ════════ */
     var UI={
         ko:{
-            tSlots:'작업 슬롯 현황', bSlots:'실시간', tImportant:'',
+            tSlots:'작업 슬롯 현황', slotDuration:'제작기간 10–15일', bSlots:'실시간', tImportant:'',
             tPort:'포트폴리오', bPort:'갤러리',
             tYoutube:'협업 리거',
             tWork:'작업 순서',
@@ -758,7 +776,7 @@
             sendPreview:'양식을 복사해서 작가님께 전달해주세요 :)'
         },
         en:{
-            tSlots:'Slot Availability', bSlots:'Live',tImportant:'',
+            tSlots:'Slot Availability', slotDuration:'Production time: 10–15 days', bSlots:'Live',tImportant:'',
             tPort:'Portfolio', bPort:'Gallery',
             tYoutube:'Collaboration Rigger',
             tWork:'Work Process',
@@ -1175,7 +1193,7 @@
 
     function renderUI(){
         var u=UI[lang];
-        set('slot',u.tSlots);set('important',u.tImportant);set('port',u.tPort);set('youtb',u.tYoutube);
+        set('slot',u.tSlots);set('slotDuration',u.slotDuration);set('important',u.tImportant);set('port',u.tPort);set('youtb',u.tYoutube);
         set('process',u.tWork);set('priceOrder',u.tPrice);set('b-price',u.bPrice);set('notice',u.tNotice);
         set('l-preview',u.lPreview);set('r-preview',u.sendPreview);set('l-total',u.lTotal);set('t-won',u.won);
         set('btnCopy',u.copy);set('btnReset',u.reset);set('foot',u.foot);
