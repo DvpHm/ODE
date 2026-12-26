@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26T04:39:19.382Z",
+  "updated": "2026-12-26T02:58:06.134Z",
   "categories": [
     {
       "id": "portfolio",
@@ -29,8 +29,8 @@
   "portfolio": [
     {
       "type": "file",
-      "file": "압생트5.jpg",
-      "title": "압생트5",
+      "file": "01-epr.webp",
+      "title": "에피르",
       "title_en": "",
       "tag": "Live2D",
       "url": "",
@@ -41,8 +41,8 @@
     },
     {
       "type": "file",
-      "file": "오니_1.jpg",
-      "title": "오니_1",
+      "file": "02-epr-addons.webp",
+      "title": "에피르 추가파츠",
       "title_en": "",
       "tag": "Live2D",
       "url": "",
@@ -53,8 +53,8 @@
     },
     {
       "type": "file",
-      "file": "릴레2.jpg",
-      "title": "릴레2",
+      "file": "03-absinthe-new-outfit.webp",
+      "title": "압생트 신의상",
       "title_en": "",
       "tag": "Live2D",
       "url": "",
@@ -65,8 +65,8 @@
     },
     {
       "type": "file",
-      "file": "벨리니2.jpg",
-      "title": "벨리니2",
+      "file": "04-absinthe.webp",
+      "title": "압생트",
       "title_en": "",
       "tag": "Live2D",
       "url": "",
@@ -77,32 +77,32 @@
     },
     {
       "type": "file",
-      "file": "서라별.jpg",
+      "file": "05-absinthe-expressions.webp",
+      "title": "압생트 표정시트",
+      "title_en": "",
+      "tag": "Live2D",
+      "url": "",
+      "redirect": "",
+      "sub": "",
+      "show": true,
+      "sold": false
+    },
+    {
+      "type": "file",
+      "file": "06-lilet.webp",
+      "title": "릴레",
+      "title_en": "",
+      "tag": "Live2D",
+      "url": "",
+      "redirect": "",
+      "sub": "",
+      "show": true,
+      "sold": false
+    },
+    {
+      "type": "file",
+      "file": "07-seorabyeol.webp",
       "title": "서라별",
-      "title_en": "",
-      "tag": "Live2D",
-      "url": "",
-      "redirect": "",
-      "sub": "",
-      "show": true,
-      "sold": false
-    },
-    {
-      "type": "file",
-      "file": "a.jpg",
-      "title": "a",
-      "title_en": "",
-      "tag": "Live2D",
-      "url": "",
-      "redirect": "",
-      "sub": "",
-      "show": true,
-      "sold": false
-    },
-    {
-      "type": "file",
-      "file": "b3.jpg",
-      "title": "b3",
       "title_en": "",
       "tag": "Live2D",
       "url": "",
