@@ -99,13 +99,6 @@
             border:1px solid var(--line2);cursor:pointer;transition:all .2s;
         }
         .btn-outline2:hover{border-color:var(--ink);color:var(--ink);}
-        .btn-outline3{
-            padding:5px 10px;background:var(--ink);color:var(--bg);
-            font-family:var(--pretendard);font-size:13px;text-transform:uppercase;font-weight: 500;
-            border:none;cursor:pointer;transition:opacity .2s;
-        }
-        .btn-outline3:hover{opacity:.65;}
-
         /* ── SECTION ── */
         .section{padding:34px 36px;
             border-bottom:1px solid var(--line);
@@ -218,23 +211,11 @@
         .rigg-item video{width:100%;height:100%;display:block;filter:saturate(.82) contrast(1.02);}
         .rigg-item:hover .port-overlay{opacity:1;}
 
-        /* ── RIGGING YOUTUBE ── */
-        .youtb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}
-        .youtb-grid.odd{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
-        .youtb-item{
-            /*aspect-ratio:4/2.25;*/
-            /*background:#ffffff;*/
-            border:1px solid var(--line);
-            overflow:hidden;position:relative;cursor:pointer;
-            transition:border-color .2s, transform .2s;
-        }
-        .youtb-item-iframe{aspect-ratio:4/2.25;margin-top: 5px;}
-        .youtb-item-iframe:hover{border-color:var(--ink);transform:translateY(-2px);}
-        .youtb-item-iframe:hover .port-overlay{opacity:1;}
-        .youtb-item .desc{padding: 10px;border-top: 1px solid var(--line);}
-        .youtb-item .title{font-size: 18px;font-weight: 600;margin-bottom: 15px}
-        .youtb-item .sub{font-size: 14px;margin-bottom: 10px;}
-        .youtb-item a{font-size: 14px;text-decoration-line: none;}
+        /* ── COLLABORATING RIGGER ── */
+        .rigger-banner { display: block; }
+        .rigger-banner:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+        .rigger-banner img { display: block; width: 100%; height: auto; }
+        .rigger-promotion { margin: 8px 0 0; color: var(--ink60); }
 
         .cap{position:absolute;left:12px;right:12px;bottom:10px;color:var(--bg);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.6);}
         .port-loading,.port-empty{text-align:center;padding:34px;color:var(--ink3);font-size:13px;font-weight:600}
@@ -560,8 +541,6 @@
             body > footer{width:min(100% - 32px, 1180px);}
             .section,footer,.total-bar{padding-left:0;padding-right:0;}
             .rigg-grid{grid-template-columns:repeat(2,1fr);}
-            .youtb-grid{grid-template-columns:repeat(1,1fr);}
-            .youtb-grid.odd{grid-template-columns:repeat(2,1fr);}
             .price-cards{grid-template-columns:repeat(2,1fr);}
             .price-cards-4{grid-template-columns:repeat(2,1fr);}
             .options-list{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
@@ -576,7 +555,6 @@
             body > .section,
             body > footer{width:min(100% - 25px, 1180px);}
             .rigg-grid,.price-cards,.price-cards-4,.steps-row2{grid-template-columns:1fr;}
-            .youtb-grid.odd{grid-template-columns:repeat(1,1fr);}
             .section{padding:28px 0;}
             .slot-row{grid-template-columns:50px 1fr auto;gap:12px;}
             .price-card:hover{background:var(--bg)}
@@ -714,17 +692,15 @@
     </div>
 </section>
 
-<!-- YOUTUBE -->
-<section class="section" id="youtube">
+<!-- COLLABORATING RIGGER -->
+<section class="section" id="youtube" aria-labelledby="riggerHeading">
     <div class="section-head">
-        <div class="section-title sec-title" id="youtb"></div>
+        <div class="section-title sec-title" id="riggerHeading"></div>
     </div>
-
-    <div class="port-loading" id="youtbLoading"></div>
-    <div class="port-empty" id="youtbEmpty" style="display:none"></div>
-    <div class="youtb-wrap" id="youtbWrap">
-        <div class="youtb-grid" id="youtbGrid"></div>
-    </div>
+    <a class="rigger-banner" href="https://artmug.kr/index.php?channel=view&amp;uid=56529" target="_blank" rel="noopener noreferrer">
+        <img src="img/sunset-rigger-banner.webp" width="2048" height="682" loading="lazy" alt="SUNSET · Live2D Rigger">
+    </a>
+    <p class="rigger-promotion" id="riggerPromotion"></p>
 </section>
 
 <!-- ACCORDION -->
@@ -759,7 +735,7 @@
         ko:{
             tSlots:'작업 슬롯 현황', slotDuration:'제작기간 10–15일', bSlots:'실시간', tImportant:'',
             tPort:'포트폴리오', bPort:'갤러리',
-            tYoutube:'협업 리거',
+            tRigger:'협업 리거', riggerPromotion:'할인 프로모션 각 5만 원 할인',
             tWork:'작업 순서',
             tPrice:'가격 계산 & 신청서', bPrice:'간편',
             tNotice:'추가 안내',
@@ -778,7 +754,7 @@
         en:{
             tSlots:'Slot Availability', slotDuration:'Production time: 10–15 days', bSlots:'Live',tImportant:'',
             tPort:'Portfolio', bPort:'Gallery',
-            tYoutube:'Collaboration Rigger',
+            tRigger:'Collaborating Rigger', riggerPromotion:'Discount promotion: ₩50,000 off each',
             tWork:'Work Process',
             tPrice:'Price & Order Form', bPrice:'Easy',
             tNotice:'Additional Information',
@@ -1150,7 +1126,6 @@
             }
         ]
     };
-    var GH={user:'DvpHm',repo:'ODE',folder:'portfolio',rigging:'rigging'};
 
 
     function toggleAccord(h){
@@ -1193,7 +1168,7 @@
 
     function renderUI(){
         var u=UI[lang];
-        set('slot',u.tSlots);set('slotDuration',u.slotDuration);set('important',u.tImportant);set('port',u.tPort);set('youtb',u.tYoutube);
+        set('slot',u.tSlots);set('slotDuration',u.slotDuration);set('important',u.tImportant);set('port',u.tPort);set('riggerHeading',u.tRigger);set('riggerPromotion',u.riggerPromotion);
         set('process',u.tWork);set('priceOrder',u.tPrice);set('b-price',u.bPrice);set('notice',u.tNotice);
         set('l-preview',u.lPreview);set('r-preview',u.sendPreview);set('l-total',u.lTotal);set('t-won',u.won);
         set('btnCopy',u.copy);set('btnReset',u.reset);set('foot',u.foot);
@@ -1209,8 +1184,6 @@
             document.querySelectorAll('#portGrid .sold-stamp').forEach(function(stamp){ stamp.textContent = u.portSold; });
         }
         document.getElementById('portLoading').textContent=u.portLoad;
-        // document.getElementById('riggLoading').textContent=u.portLoad;
-        document.getElementById('youtbLoading').textContent=u.portLoad;
     }
     function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
 
@@ -1361,67 +1334,24 @@
         document.getElementById('accordList').innerHTML=h;
     }
 
-    /* ════════ file = portfolio + rigging + youtube ════════ */
     var portfolioImages = [], portfolioImageIndex = 0;
-    var videos = [], links = [];
 
     function loadFile() {
-        fetch("data/file.json")
-            .then(r => r.json())
-            .then(data => {
-                videos = [];
-                links = [];
-
-                document.getElementById('portLoading').style.display='none';
-                // document.getElementById('riggLoading').style.display='none';
-                document.getElementById('youtbLoading').style.display='none';
-
+        var loading = document.getElementById('portLoading');
+        fetch('data/file.json')
+            .then(function(response){
+                if (!response.ok) throw new Error('Portfolio data is unavailable');
+                return response.json();
+            })
+            .then(function(data){
+                loading.style.display = 'none';
                 renderPortfolio(data.portfolio || []);
-
-                // 리깅
-                // data.rigging.forEach(f => {
-                //     var url = 'https://raw.githubusercontent.com/'+GH.user+'/'+GH.repo+'/main/rigging/'+f.file;
-                //     // var url = '/rigging/'+f.file;
-                //     if(/\.(mp4|gif)$/i.test(f.file)){
-                //         videos.push({type:f.type,src:url,cap:f.title.replace(/\.[^.]+$/,'')});
-                //     }
-                // });
-                // if(!videos.length){var e=document.getElementById('riggEmpty');e.style.display='block';e.textContent=UI[lang].portEmpty;return;}
-                // var g='';
-                // videos.forEach(function(im){
-                //     g+='<div class="rigg-item"><video loading="lazy" src="'+im.src+'" alt="'+im.cap+'" controls width="300" height="200"></video></div>';
-                // });
-                // document.getElementById('riggGrid').innerHTML=g;document.getElementById('riggWrap').style.display='block';
-
-                // 유튜브
-                data.youtube.forEach(f => {
-                    if (f.show) {
-                        links.push({type:f.type,src:f.url,cap:f.title.replace(/\.[^.]+$/,''),title:f.title,sub:f.sub,redirect:f.redirect});
-                    }
-                });
-                if(!links.length){var e=document.getElementById('youtbEmpty');e.style.display='block';e.textContent=UI[lang].portEmpty;return;}
-                var g='';
-                links.forEach(function(im){
-                    g+='<div class="youtb-item" xmlns="http://www.w3.org/1999/html">' +
-                        '<div class="youtb-item-iframe">' +
-                        '<iframe src="'+im.src+'" alt="'+im.cap+'" width="100%" height="100%" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
-                        '</div>' +
-                        '<div class="desc">' +
-                        (im.redirect?'<div><a class="btn-outline3" target="_blank" href="'+im.redirect+'" style="float: right;">작가 페이지 이동</a></div>':'') +
-                            (im.title?'<div class="title">'+im.title+' 님</div>':'') +
-                            '<div class="sub">'+im.sub+'</div>' +
-                        '</div>' +
-                        '</div>';
-                });
-                if(links.length && (links.length%2>0)){
-                    document.getElementById('youtbGrid').classList.add('odd');
-                }
-                document.getElementById('youtbGrid').innerHTML=g;document.getElementById('youtbWrap').style.display='block';
             })
             .catch(function(){
-                document.getElementById('portLoading').style.display='none';var e=document.getElementById('portEmpty');e.style.display='block';e.textContent=UI[lang].portErr;
-                // document.getElementById('riggLoading').style.display='none';var e=document.getElementById('riggEmpty');e.style.display='block';e.textContent=UI[lang].portErr;
-                document.getElementById('youtbLoading').style.display='none';var e=document.getElementById('youtbEmpty');e.style.display='block';e.textContent=UI[lang].portErr;
+                loading.style.display = 'none';
+                var empty = document.getElementById('portEmpty');
+                empty.style.display = 'block';
+                empty.textContent = UI[lang].portErr;
             });
     }
 
