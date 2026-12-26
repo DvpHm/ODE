@@ -333,8 +333,8 @@
       "ico": "💰",
       "qKo": "환불",
       "qEn": "Refunds",
-      "aKo": "* 의뢰시 발생하는 환불은 아트머그 환불규정에 따릅니다.\n1) 전액 환불 - 작업을 전혀 진행하지 않은 경우\n2) 70% 환불 - 작업이 0 ~ 30% 진행된 경우\n3) 50% 환불 - 작업이 31 ~ 50% 진행된 경우\n4) 환불 불가 - 작가에게 귀책사유가 없고, 작업이 50%를 충분히 초과하여 진행된 경우.\n5) 일부 환불 - 일부 작업을 제외하는 경우. (환불 금액은 협의)\n\n* 완제품 모델분양시 환불은 환불 규정 동의서 또는 계약서에 사인 /결제 -> psd파일을 넘겨드리며 파일 전달 후에는 환불 불가합니다. ",
-      "aEn": "* Refunds for commissions follow ODE's official refund policy.\n1) Full refund – if work has not started at all.\n2) 70% refund – if work is 0–30% complete.\n3) 50% refund – if work is 31–50% complete.\n4) No refund – if the artist is not at fault and work is well beyond 50% complete.\n5) Partial refund – if part of the work is excluded from the final delivery (refund amount to be discussed).\n\n* For finished/pre-made model adoptions, the refund process is as follows: sign the refund policy agreement or contract → make payment → receive the PSD file. Once the file has been delivered, no refunds are available."
+      "aKo": "* 의뢰시 발생하는 환불은 아트머그 환불규정에 따릅니다.\n1) 전액 환불 - 작업을 전혀 진행하지 않은 경우\n2) 70% 환불 - 작업이 0 ~ 30% 진행된 경우 (러프 단계)\n3) 30% 환불 - 작업이 30 ~ 50% 진행된 경우 (채색 단계)\n4) 환불 불가 - 작가에게 귀책사유가 없고, 작업이 50%를 충분히 초과하여 진행된 경우. (채색 단계 이후)\n5) 일부 환불 - 일부 작업을 제외하는 경우. (환불 금액은 협의)\n\n* 완제품 모델분양시 환불은\n환불 규정 동의서 또는 계약서에 사인 /결제 -> psd파일을 넘겨드리며\n파일 전달 후에는 환불 불가합니다.",
+      "aEn": "* Commission refunds follow ArtMug’s refund policy.\n1) Full refund – if work has not started.\n2) 70% refund – if work is 0–30% complete (rough stage).\n3) 30% refund – if work is 30–50% complete (coloring stage).\n4) No refund – if the artist is not at fault and work is well beyond 50% complete (after the coloring stage).\n5) Partial refund – if part of the work is excluded. The refund amount is agreed through consultation.\n\n* For pre-made model adoptions, the PSD file is delivered after you sign the refund agreement or contract and complete payment.\nOnce the file has been delivered, refunds are unavailable."
     }
   ],
   "apply": [
