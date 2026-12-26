@@ -51,8 +51,6 @@
             border:18px solid var(--ink);
             z-index:9000;
         }
-        body > nav,
-        body > .hero,
         body > .section,
         body > .total-bar,
         body > footer{
@@ -61,18 +59,15 @@
             margin-right:auto;
         }
 
-        /* ── NAV ── */
-        nav{
-            /*position:sticky;*/
-            top:0;z-index:100;
-            background:var(--bg);
-            /*border-bottom:1px solid var(--line);*/
-            display:flex;align-items:center;justify-content:space-between;
-            padding:26px 0 18px;
+        .slot-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px 18px;
         }
-        .nav-logo{font-family:var(--pretendard);font-size:26px;font-weight:400;letter-spacing:0.32em;color:var(--ink);}
-        .nav-sub{font-size:12px;letter-spacing:0.25em;color:var(--ink35);text-transform:uppercase;margin-top:2px;}
-        .nav-lang{display:flex;gap:8px;}
+        .slot-languages { display: flex; gap: 8px; }
+        .slot-header .section-title { margin: 0; }
         .lang-btn{
             font-size:13px;letter-spacing:0.15em;color:var(--ink35);
             border:1px solid var(--line2);padding:5px 14px;
@@ -83,34 +78,6 @@
         .lang-btn.active:hover{opacity:.65;color:var(--bg);}
         .lang-btn:hover{border-color:var(--ink);color:var(--ink);}
 
-        /* ── HERO ── */
-        .hero{
-            padding:54px 0 50px;
-            border-top:1px solid var(--line);
-            border-bottom:1px solid var(--line);
-            display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
-            background:var(--bg);
-        }
-        .hero-box{display: flex;flex-direction: column;gap: 30px;}
-        .hero-desc{font-size:18px;color:var(--ink60);margin-bottom:60px;line-height:1.9;max-width:420px;word-break:keep-all;}
-        .hero-desc b{font-weight: 600}
-        .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom: 20px;font-weight: 500;}
-        .tag{font-size:13px;letter-spacing:0.12em;color:var(--ink60);border:1px solid var(--line2);padding:5px 14px;}
-        .dotlive{display:inline-flex;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 0 rgba(236,90,158,.5);animation:pulse 1.8s infinite}
-        @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(50,50,50,5)}70%{box-shadow:0 0 0 7px rgba(236,90,158,0)}100%{box-shadow:0 0 0 0 rgba(236,90,158,0)}}
-        .hero-ctas{display:flex;gap:12px;}
-        .btn-primary{
-            padding:14px 36px;background:var(--ink);color:var(--bg);
-            font-family:var(--pretendard);font-size:14px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;
-            border:none;cursor:pointer;transition:opacity .2s;
-        }
-        .btn-primary:hover{opacity:.65;}
-        .btn-outline{
-            padding:14px 36px;background:transparent;color:var(--ink60);
-            font-family:var(--pretendard);font-size:14px;letter-spacing:0.25em;text-transform:uppercase;font-weight: 600;
-            border:1px solid var(--line2);cursor:pointer;transition:all .2s;
-        }
-        .btn-outline:hover{border-color:var(--ink);color:var(--ink);}
         .btn-outline2{
             padding:14px 36px;background:transparent;color:var(--ink60);
             font-family:var(--pretendard);font-size:14px;letter-spacing:0.25em;text-transform:uppercase;font-weight: 600;
@@ -123,19 +90,6 @@
             border:none;cursor:pointer;transition:opacity .2s;
         }
         .btn-outline3:hover{opacity:.65;}
-
-        /* Hero right — big ODE mark */
-        .hero-mark{
-            display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
-            gap:16px;
-        }
-        .hero-mark img{
-            display:block;
-            width:min(83%, 520px);
-            height:auto;
-            border:1px solid var(--line);
-            background:#000;
-        }
 
         /* ── SECTION ── */
         .section{padding:34px 36px;
@@ -587,25 +541,15 @@
         }
         @media(max-width:768px){
             body::before{border-width:10px;}
-            body > nav,
-            body > .hero,
             body > .section,
             body > footer{width:min(100% - 32px, 1180px);}
-            nav,.section,.hero,footer,.total-bar{padding-left:0;padding-right:0;}
-            nav{align-items:flex-start;gap:14px;flex-direction:column;}
-            .nav-lang{width:100%;}
-            .lang-btn{flex:1;}
-            .hero{grid-template-columns:1fr;}
-            .hero-mark{display:flex;align-items:center;order:-1;}
-            .hero-mark img{width:100%;max-height:360px;object-fit:cover;}
+            .section,footer,.total-bar{padding-left:0;padding-right:0;}
             .rigg-grid{grid-template-columns:repeat(2,1fr);}
             .youtb-grid{grid-template-columns:repeat(1,1fr);}
             .youtb-grid.odd{grid-template-columns:repeat(2,1fr);}
             .price-cards{grid-template-columns:repeat(2,1fr);}
             .price-cards-4{grid-template-columns:repeat(2,1fr);}
             .options-list{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
-            .hero-ctas{flex-direction:column;}
-            .btn-primary,.btn-outline{width:100%;}
             .slot-row{grid-template-columns:100px 1fr auto;gap:12px;}
             .preview-card{margin-top: 10px;}
             .preview-head-div{display: flex;flex-direction: column;}
@@ -614,17 +558,10 @@
         @media(max-width:520px){
             body{padding: 15px;}
             body::before{border-width:10px;}
-            body > nav,
-            body > .hero,
             body > .section,
             body > footer{width:min(100% - 25px, 1180px);}
-            .nav-sub{font-size: 11.5px;}
             .rigg-grid,.price-cards,.price-cards-4,.steps-row2{grid-template-columns:1fr;}
             .youtb-grid.odd{grid-template-columns:repeat(1,1fr);}
-            .hero-box{gap:20px;}
-            .hero-tags{gap:5px;}
-            .hero-desc{font-size:14.5px;margin-bottom: 20px;}
-            .tag{font-size: 11.5px;letter-spacing: 0.05em;padding: 5px 9px;}
             .section{padding:28px 0;}
             .slot-row{grid-template-columns:50px 1fr auto;gap:12px;}
             .price-card:hover{background:var(--bg)}
@@ -641,38 +578,17 @@
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-    <div>
-        <div class="nav-logo">ODE</div>
-        <div class="nav-sub">Objective / Different / Existence</div>
-    </div>
-    <div class="nav-lang">
-        <button class="lang-btn active" id="langKo" onclick="setLang('ko')">한국어</button>
-        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
-    </div>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-    <div class="hero-box">
-        <p class="hero-desc" id="heroSub"></p>
-        <div class="hero-tags" id="heroTags"></div>
-        <div class="hero-ctas">
-            <button class="btn-primary" id="ctaPrice" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">가격 계산하기</button>
-            <button class="btn-outline" id="ctaPort" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">포트폴리오 보기</button>
-        </div>
-    </div>
-    <div class="hero-mark">
-        <img src="img/logo.png?v=20261226" width="100%" alt="ODE">
-    </div>
-</div>
-
 <!-- SLOTS -->
-<section class="section">
-    <div class="section-head">
-        <div class="section-eyebrow">Availability</div>
-        <div class="section-title sec-title" id="slot"></div>
+<section class="section" aria-labelledby="slot">
+    <div class="section-head slot-header">
+        <div>
+            <div class="section-eyebrow">Availability</div>
+            <h1 class="section-title sec-title" id="slot"></h1>
+        </div>
+        <div class="slot-languages" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" id="langKo" onclick="setLang('ko')">한국어</button>
+            <button type="button" class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+        </div>
     </div>
     <div id="slotRows"></div>
 </section>
@@ -823,9 +739,6 @@
     /* ════════ UI strings ════════ */
     var UI={
         ko:{
-            heroBadge:'Live2D Illustrator · ODE',
-            heroSub:'<b>리깅에 적합하고 퀄리티 높은 일러스트를 지향합니다.</b><br>24시 언제든 편하게 문의주세요.',
-            ctaPrice:'가격 계산하기', ctaPort:'포트폴리오 보기',
             tSlots:'작업 슬롯 현황', bSlots:'실시간', tImportant:'',
             tPort:'포트폴리오', bPort:'갤러리',
             tYoutube:'협업 리거',
@@ -845,9 +758,6 @@
             sendPreview:'양식을 복사해서 작가님께 전달해주세요 :)'
         },
         en:{
-            heroBadge:'Live2D Illustrator · ODE',
-            heroSub:'<b>I aim to create high-quality illustrations well-suited for rigging.</b><br>Feel free to reach out anytime, 24/7.',
-            ctaPrice:'Price Calculator', ctaPort:'View Portfolio',
             tSlots:'Slot Availability', bSlots:'Live',tImportant:'',
             tPort:'Portfolio', bPort:'Gallery',
             tYoutube:'Collaboration Rigger',
@@ -882,17 +792,6 @@
 
     /* ════════ DATA (bilingual; ko name used in copied form for dashboard) ════════ */
     var DATA={
-        hero: {
-            "badgeKo": "Live2D Illustrator · ODE",
-            "badgeEn": "Live2D Illustrator · ODE",
-            "subKo": "리깅에 적합하고 퀄리티 높은 일러스트를 지향합니다.<br>24시 언제든 편하게 문의주세요.",
-            "subEn": "I aim to create high-quality illustrations well-suited for rigging.<br>Feel free to reach out anytime, 24/7."
-        },
-        tags:[
-            {ko:'접수 <b>진행중</b>', en:'<b>Open</b> for requests', live:true, pk:true},
-            {ko:'Live2D <b>전문</b>', en:'Live2D <b>specialist</b>', pk:true},
-            {ko:'작업기간 <b>10~30일</b>', en:'<b>10~30 day</b> turnaround'}
-        ],
         slots:[
             {ko:'7월', en:'July', filled:[false]},
             {ko:'8월', en:'August', filled:[false,false]},
@@ -914,8 +813,8 @@
             {
                 qKo: '작업 사양',
                 qEn: 'Work Specifications',
-                aKo: '기본 사이즈 : 4000 × 6000px / 300dpi<br>기본 포즈 : 정면 스탠딩 포즈',
-                aEn: 'Base size: 4000 × 6000px / 300dpi <br>Base pose: Front-facing standing pose'
+                aKo: '기본 사이즈 : 4000 × 7000px / 300dpi<br>기본 포즈 : 정면 스탠딩 포즈',
+                aEn: 'Base size: 4000 × 7000px / 300dpi <br>Base pose: Front-facing standing pose'
             },
             {
                 qKo: '수정',
@@ -1272,14 +1171,10 @@
         document.getElementById('langEn').classList.toggle('active',l==='en');
         renderAll();
     }
-    function renderAll(){renderUI();renderTags();renderSlots();renderImportants();renderPortDesc();renderWork();renderForm();renderApplyFill();renderNotice();rebuild();if(typeof buildSideNav==='function')buildSideNav();}
+    function renderAll(){renderUI();renderSlots();renderImportants();renderPortDesc();renderWork();renderForm();renderApplyFill();renderNotice();rebuild();if(typeof buildSideNav==='function')buildSideNav();}
 
     function renderUI(){
         var u=UI[lang];
-        var map={heroBadge:'heroBadge',heroSub:'heroSub'};
-        document.getElementById('heroSub').innerHTML=DATA.hero?(lang==='ko'?DATA.hero.subKo:DATA.hero.subEn):u.heroSub;
-        document.getElementById('ctaPrice').textContent=u.ctaPrice;
-        document.getElementById('ctaPort').textContent=u.ctaPort;
         set('slot',u.tSlots);set('important',u.tImportant);set('port',u.tPort);set('youtb',u.tYoutube);
         set('process',u.tWork);set('priceOrder',u.tPrice);set('b-price',u.bPrice);set('notice',u.tNotice);
         set('l-preview',u.lPreview);set('r-preview',u.sendPreview);set('l-total',u.lTotal);set('t-won',u.won);
@@ -1300,14 +1195,6 @@
         document.getElementById('youtbLoading').textContent=u.portLoad;
     }
     function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t;}
-
-    function renderTags(){
-        var h='';
-        DATA.tags.forEach(function(c){
-            h+='<span class="tag'+(c.pk?' pk':'')+'">'+(c.live?'<span class="dotlive"></span>':'')+c[lang]+'</span>';
-        });
-        document.getElementById('heroTags').innerHTML=h;
-    }
 
     function renderSlots(){
         var u=UI[lang],h='';
@@ -1789,9 +1676,7 @@
        불러오기 실패 시 위에 하드코딩된 DATA를 그대로 사용(fallback). */
     function applyData(j){
         if(!j)return;
-        if(j.hero)DATA.hero=j.hero;
         if(j.steps&&j.steps.length)STEPS=j.steps;
-        if(j.tags)DATA.tags=j.tags;
         if(j.slots)DATA.slots=j.slots;
         if(j.important)DATA.important=j.important;
         if(j.port)DATA.port=j.port;
