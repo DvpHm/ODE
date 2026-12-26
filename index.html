@@ -1528,7 +1528,7 @@
             return entry.show && /\.(png|jpe?g|webp)$/i.test(entry.file);
         }).map(function(entry){
             return {
-                src: 'https://raw.githubusercontent.com/' + GH.user + '/' + GH.repo + '/main/portfolio/' + encodeURIComponent(entry.file),
+                src: 'portfolio/' + encodeURIComponent(entry.file),
                 cap: (entry.title || entry.file).replace(/\.[^.]+$/, ''),
                 sold: Boolean(entry.sold)
             };
