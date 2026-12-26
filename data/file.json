@@ -53,6 +53,18 @@
     },
     {
       "type": "file",
+      "file": "07-seorabyeol.webp",
+      "title": "서라별",
+      "title_en": "",
+      "tag": "Live2D",
+      "url": "",
+      "redirect": "",
+      "sub": "",
+      "show": true,
+      "sold": false
+    },
+    {
+      "type": "file",
       "file": "03-absinthe-new-outfit.webp",
       "title": "압생트 신의상",
       "title_en": "",
@@ -91,18 +103,6 @@
       "type": "file",
       "file": "06-lilet.webp",
       "title": "릴레",
-      "title_en": "",
-      "tag": "Live2D",
-      "url": "",
-      "redirect": "",
-      "sub": "",
-      "show": true,
-      "sold": false
-    },
-    {
-      "type": "file",
-      "file": "07-seorabyeol.webp",
-      "title": "서라별",
       "title_en": "",
       "tag": "Live2D",
       "url": "",
